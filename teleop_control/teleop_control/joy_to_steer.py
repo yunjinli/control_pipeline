@@ -52,6 +52,7 @@ class JoyToSteer(Node):
 
         if button_a == 1: # Adding safety to avoid the stick is being moved unintentionally
             self.get_logger().info(f'Left stick x-axis: {left_stick_x}')
+            self.get_logger().info(f'Right stick y-axis: {right_stick_y}')
             steering = map_steer_value(left_stick_x, -1.0, 1.0, 0.0, 180.0)
             steering = int(steering)
 
