@@ -46,18 +46,22 @@ class JoyToSteer(Node):
     def joy_callback(self, msg):
         # self.get_logger().info(f'Received joystick message. Active axis')
         
-        left_stick_x = msg.axes[0]  # left stick x-axis 
-        right_stick_y = msg.axes[4] # right stick y-axis 
+        # left_stick_x = msg.axes[0]  # left stick x-axis 
+        left_pad_y = msg.axes[1]  # left stick x-axis 
+        # left_stick_x = msg.axes[6]  # left stick x-axis 
+        # right_stick_y = msg.axes[4] # right stick y-axis 
+        right_stick_x = msg.axes[3] # right stick y-axis 
         button_a = msg.buttons[4]  # button for safety
 
         if button_a == 1: # Adding safety to avoid the stick is being moved unintentionally
-            self.get_logger().info(f'Left stick x-axis: {left_stick_x}')
-            self.get_logger().info(f'Right stick y-axis: {right_stick_y}')
-            steering = map_steer_value(left_stick_x, -1.0, 1.0, 0.0, 180.0)
+            # self.get_logger().info(f'Left stick x-axis: {left_stick_x}')
+            # steering = map_steer_value(left_stick_x, -1.0, 1.0, 0.0, 180.0)
+            steering = map_steer_value(right_stick_x, -1.0, 1.0, 0.0, 180.0)
             steering = int(steering)
-
-            cmd = map_cmd_value(right_stick_y, steering)
-
+            self.get_logger().info(f'steering: {steering}')
+            cmd = map_cmd_value(left_pad_y, steering)
+            self.get_logger().info(f'{cmd}')
+            
             # self.device.write(f"{steering}\n".encode())
             self.device.write(cmd)
 
